@@ -2,7 +2,7 @@
 authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
 channels = ["https://conda.modular.com/max", "conda-forge"]
 name = "snappy.mojo"
-version = "0.2.3"
+version = "0.2.4"
 description = "A pure-Mojo Snappy compressor/decompressor — raw block format and the framing format, no FFI."
 preview = ["pixi-build"]
 platforms = ["osx-arm64", "linux-64"]
@@ -19,7 +19,7 @@ lint = { cmd = "mojolint --lsp -I src src tests" }
 # Conda package name is snappy-mojo; the Mojo import stays `from snappy import …`.
 [package]
 name = "snappy-mojo"
-version = "0.2.3"
+version = "0.2.4"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.*" }
@@ -61,4 +61,4 @@ mojo-compiler = "==1.3.0"
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "2028ef015fef8443c0ff4e23552b5eb4cb52eab1" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "bf35f14774d6e2c71bf74ecb6a7896dad708a24a" }
