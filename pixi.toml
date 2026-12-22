@@ -1,6 +1,6 @@
 [workspace]
 authors = ["Marius S <39998+winding-lines@users.noreply.github.com>"]
-channels = ["https://conda.modular.com/max", "conda-forge"]
+channels = ["https://conda.modular.com/max-nightly", "https://conda.modular.com/max", "conda-forge"]
 name = "snappy.mojo"
 version = "0.2.5"
 description = "A pure-Mojo Snappy compressor/decompressor — raw block format and the framing format, no FFI."
@@ -32,13 +32,13 @@ name = "snappy"
 format = "precompiled"
 
 [package.host-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.build-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 [package.run-dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 
 # Benchmarks run through the shared harness (magmalake/bench.mojo) and get
 # their own feature, so the tin stays out of the environments that run tests.
@@ -47,7 +47,7 @@ mojo-compiler = "==1.3.0"
 # built it and refused by any other, so bench-mojo is pinned at a revision
 # built with this repo's Mojo release.
 [feature.bench.dependencies]
-bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "8f8e7a2c4cfdb898e2ff6cb433dcd1b2abe733ee" }
+bench-mojo = { git = "https://github.com/magmalake/bench.mojo", rev = "fed92566d46e002d5fd197fe21f6a2d326638f56" }
 
 [feature.bench.tasks]
 bench = "mkdir -p build && mojo build -I src -I $CONDA_PREFIX/lib/mojo bench/bench_snappy.mojo -o build/bench-snappy && ./build/bench-snappy"
@@ -60,8 +60,8 @@ bench = ["bench"]
 # version that built it, so the pin is exact here and in [package] above, and
 # it moves across all magmalake tins together.
 [dependencies]
-mojo-compiler = "==1.3.0"
+mojo-compiler = "==1.4.0.dev2026122109"
 # Added by `pixi shelf add lint-mojo`: the linter comes from GitHub as a pixi
 # source dependency pinned at the revision mojoshelf published, and builds
 # the `mojolint` executable into every environment next to mojo-lsp-server.
-lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "bf35f14774d6e2c71bf74ecb6a7896dad708a24a" }
+lint-mojo = { git = "https://github.com/magmalake/lint.mojo.git", rev = "889f1a724bf4c36650b62632dba0beaa8e6ab171" }
