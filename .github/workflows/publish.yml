@@ -6,8 +6,8 @@ name: Publish
 on:
   push:
     tags: ["v*"]
-  # By hand: publish the macOS package of an existing tag, for when that job
-  # failed or never started.
+  # By hand: publish an existing tag, for when a job failed or never started.
+  # Files already in the channel are skipped.
   workflow_dispatch:
     inputs:
       tag:
@@ -30,7 +30,7 @@ jobs:
         # `forge-publish` is a maintainer's Mac, started by hand for one job at a
         # time: jobs on GitHub's own macOS runners can wait for hours or never
         # start. The macOS job stays queued until then.
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["forge-publish"]' || '["ubuntu-latest", "forge-publish"]') }}
+        os: [ubuntu-latest, forge-publish]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,6 +55,17 @@ jobs:
 
       - name: Unit tests
         run: pixi run --locked test
+
+      # On Mojo Forge the package is `snappy`. The manifest keeps
+      # `snappy-mojo`, the name everything that depends on it by git uses.
+      - name: Use the Mojo Forge package name
+        run: |
+          python3 - <<'PY'
+          s = open("pixi.toml").read()
+          old = '\n[package]\nname = "snappy-mojo"\n'
+          assert s.count(old) == 1
+          open("pixi.toml", "w").write(s.replace(old, '\n[package]\nname = "snappy"\n'))
+          PY
 
       - name: Build and publish
         run: pixi publish --target-channel https://prefix.dev/mojo-forge --generate-attestation
