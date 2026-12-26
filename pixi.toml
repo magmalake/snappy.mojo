@@ -20,6 +20,11 @@ lint = { cmd = "mojolint --lsp -I src src tests" }
 [package]
 name = "snappy-mojo"
 version = "0.2.5"
+description = "A pure-Mojo Snappy compressor/decompressor — raw block format and the framing format, no FFI."
+homepage = "https://magmalake.dev"
+repository = "https://github.com/magmalake/snappy.mojo"
+license = "Apache-2.0"
+license-file = "LICENSE"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.3.*" }
