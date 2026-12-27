@@ -1,6 +1,6 @@
 # snappy.mojo
 
-[![mojoshelf](https://mojoshelf.org/badge/snappy-mojo.svg)](https://mojoshelf.org/tins/snappy-mojo) [![mojo nightly](https://mojoshelf.org/badge/snappy-mojo/nightly.svg)](https://mojoshelf.org/tins/snappy-mojo) [![Used by](https://mojourney.dev/badge/magmalake/snappy.mojo/used-by.svg)](https://mojourney.dev/repos/magmalake/snappy.mojo#used-by) [![Mojo version](https://mojourney.dev/badge/magmalake/snappy.mojo/mojo.svg)](https://mojourney.dev/repos/magmalake/snappy.mojo)
+[![Mojo Forge](https://img.shields.io/badge/Mojo_Forge-snappy-0ea5e9)](https://prefix.dev/channels/mojo-forge/packages/snappy) [![Used by](https://mojourney.dev/badge/magmalake/snappy.mojo/used-by.svg)](https://mojourney.dev/repos/magmalake/snappy.mojo#used-by) [![Mojo version](https://mojourney.dev/badge/magmalake/snappy.mojo/mojo.svg)](https://mojourney.dev/repos/magmalake/snappy.mojo)
 
 > Part of [**magmalake**](https://magmalake.org) — data lake building blocks in Mojo.
 
@@ -15,22 +15,18 @@ Parquet and Avro, so this is small enough to implement natively.
 
 ## Install
 
-```sh
-pixi shelf add snappy-mojo
-```
-
-Working with a coding agent? `npx skills add mojoshelf/mojoshelf --skill mojoshelf-consume --yes` teaches it to find and install tins itself — it installs the `shelf` CLI too.
-
-That resolves the tin from [mojoshelf](https://mojoshelf.org) and adds it — along with the tins it depends on — as **pixi git source dependencies**.
-
-From 0.2.5 it is also a prebuilt conda package on [Mojo Forge](https://forge.mojolang.org), named `snappy`, for `osx-arm64` and `linux-64`. It is precompiled, so it needs exactly the Mojo version it was built with (1.3.0 for 0.2.5):
+`snappy` is on [Mojo Forge](https://forge.mojolang.org), prebuilt for macOS (Apple silicon) and Linux (x86-64). It needs exactly Mojo 1.3.0:
 
 ```sh
-pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
-pixi add "https://forge.mojolang.org::snappy"
+pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.mojolang.org && cd app
+pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::snappy"
 ```
 
-Keep the `https://forge.mojolang.org::` part: conda-forge has its C++ library under the same name, and plain `pixi add snappy` can install that instead.
+Keep the `https://forge.mojolang.org::` part: conda-forge has a different package called `snappy`.
+
+[mojoshelf](https://mojoshelf.org) has `snappy-mojo` 0.2.5, which `pixi shelf add snappy-mojo`
+builds from source. Use one or the other in a project: they install
+the same files.
 
 ## Use
 
