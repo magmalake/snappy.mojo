@@ -24,10 +24,6 @@ pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::snappy"
 
 Keep the `https://forge.mojolang.org::` part: conda-forge has a different package called `snappy`.
 
-[mojoshelf](https://mojoshelf.org) has `snappy-mojo` 0.2.5, which `pixi shelf add snappy-mojo`
-builds from source. Use one or the other in a project: they install
-the same files.
-
 ## Use
 
 ```mojo
